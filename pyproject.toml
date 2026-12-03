@@ -1,0 +1,55 @@
+[project]
+name = "juridico-mcp"
+version = "0.1.0"
+description = "Orquestrador jurídico multi-usuário com LangGraph, Ollama e MCP"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "langchain-core>=1.8.5",
+    "langchain-ollama>=1.2.0",
+    "langgraph>=1.2.25",
+    "mcp[cli]>=2.3.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "structlog>=26.1.0",
+]
+
+[project.scripts]
+juridico-mcp = "juridico_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: testes ponta a ponta que exigem o Ollama rodando",
+]
+addopts = "-m 'not integration' --strict-markers -v"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+mypy_path = "src"
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ANN", "D"]
+ignore = ["D100", "D104", "D203", "D213"]
